@@ -2,8 +2,8 @@ name: Update EVDS Deposit Rates
 
 on:
   schedule:
-    # Her Perşembe UTC 10:50 (TSİ 13:50)
-    - cron: "50 10 * * 4"
+    # Her Perşembe UTC 15:50 (TSİ 18:50)
+    - cron: "50 15 * * 4"
   workflow_dispatch:
 
 permissions:
