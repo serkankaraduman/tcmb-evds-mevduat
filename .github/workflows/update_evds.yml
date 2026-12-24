@@ -2,9 +2,13 @@ name: Update EVDS Deposit Rates
 
 on:
   schedule:
-    # Her Perşembe UTC 15:50 (TSİ 18:50)
+    # Her Perşembe UTC 10:50 (TSİ 13:50)
     - cron: "50 15 * * 4"
   workflow_dispatch:
+
+concurrency:
+  group: evds-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -35,8 +39,13 @@ jobs:
           git add mevduat.csv
           if ! git diff --staged --quiet; then
             git commit -m "Update EVDS deposit rates"
-            git pull --rebase
-            git push
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git checkout --theirs mevduat.csv
+              git add mevduat.csv
+              GIT_EDITOR=true git rebase --continue
+            fi
+            git push origin main
           fi
 
       - name: Setup Pages
